@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ferris Wheel Food Bet Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Baloo 2', Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(180deg, #a883f3 0%, #f2eaff 100%);
+            color: #fff;
+        }
+        .game-container {
+            max-width: 430px;
+            margin: 0 auto;
+            background: rgba(80, 50, 170, 0.15);
+            border-radius: 32px;
+            box-shadow: 0 0 30px #ae90f5dd;
+            padding-bottom: 24px;
+        }
+        .header {
+            background: #8758e6;
+            border-radius: 32px 32px 0 0;
+            padding: 32px 20px 16px 20px;
+            text-align: center;
+        }
+        .header-title {
+            font-size: 2.3em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            color: #fffbe0;
+            text-shadow: 0 2px 8px #6d49b2;
+        }
+        .header-info {
+            font-size: 1.1em;
+            color: #f0deff;
+            background: rgba(255,255,255,0.08);
+            padding: 8px 0 6px 0;
+            border-radius: 18px;
+            margin-bottom: 2px;
+        }
+        .ferris-wheel-area {
+            position: relative;
+            text-align: center;
+            margin: 25px 0 0 0;
+        }
+        .wheel-svg {
+            width: 310px;
+            height: 310px;
+            margin-bottom: 8px;
+            z-index: 2;
+        }
+        .center-circle {
+            font-size: 1.7em;
+            font-weight: bold;
+            color: #ffd400;
+            position: absolute;
+            top: 112px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg,#fffbe0 50%,#fceabb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 16px #ffd40099;
+            border: 5px solid #eed6ff;
+            z-index: 3;
+        }
+        .bet-area {
+            background: #fff3;
+            border-radius: 20px;
+            margin: 18px auto 0 auto;
+            max-width: 90%;
+            padding: 15px 10px 10px 10px;
+            color: #fff;
+            font-size: 1.1em;
+            box-shadow: 0 2px 10px #ba91ff33;
+        }
+        .bet-title {
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+        .bet-amounts {
+            margin: 0 0 10px 0;
+        }
+        .bet-btn {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            margin: 0 8px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffd700 80%, #ffbb00 100%);
+            color: #7c5c00;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 2px 10px #ffd70055;
+            cursor: pointer;
+            outline: none;
+            transition: 0.2s;
+        }
+        .bet-btn.selected {
+            border: 3px solid #fff;
+            background: linear-gradient(145deg, #fffbe0 80%, #ffd700 100%);
+            color: #e97c23;
+        }
+        .food-select-area {
+            margin: 10px 0 0 0;
+        }
+        .foods-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            margin: 10px 0 0 0;
+        }
+        .food-item {
+            width: 62px;
+            height: 62px;
+            background: #fff9;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45em;
+            font-weight: bold;
+            color: #62338d;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #ae90f511;
+            border: 3px solid transparent;
+            transition: border 0.2s, background 0.2s;
+        }
+        .food-item.selected {
+            border: 3px solid #ffd700;
+            background: linear-gradient(145deg, #ffe47c 60%, #fffbe0 100%);
+            color: #e97c23;
+        }
+        .food-multiplier {
+            font-size: 0.7em;
+            color: #a883f3;
+            margin-top: 1px;
+        }
+        .balance-bar {
+            background: #efd4ffcc;
+            color: #6c4eb9;
+            margin: 15px auto 0 auto;
+            border-radius: 16px;
+            font-size: 1.18em;
+            display: inline-block;
+            padding: 4px 22px 4px 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px #ffd70022;
+        }
+        .play-btn {
+            margin: 15px 0 0 0;
+            font-size: 1.2em;
+            padding: 10px 40px;
+            border-radius: 18px;
+            background: linear-gradient(90deg, #ffd700 70%, #ffb300 100%);
+            border: none;
+            color: #62338d;
+            font-weight: bold;
+            box-shadow: 0 2px 12px #ffd70066;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .result-section {
+            background: #fff3;
+            border-radius: 20px;
+            margin: 20px auto 0 auto;
+            max-width: 90%;
+            padding: 12px;
+            color: #fff;
+            font-size: 1.2em;
+            box-shadow: 0 2px 10px #ba91ff33;
+        }
+        .result-history {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 10px;
+        }
+        .res-food {
+            font-size: 1.3em;
+            background: #fff9;
+            color: #8758e6;
+            border-radius: 10px;
+            padding: 3px 9px;
+            border: 2px solid #ffe47c;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="header-title">Ferris Wheel</div>
+            <div class="header-info">
+                Round 291991 &nbsp;&nbsp;|&nbsp;&nbsp; 😈Pangit😈  <span style="color:#ffd700;">500</span> coins  20min ago
+            </div>
+        </div>
+        <div class="ferris-wheel-area">
+            <!-- SVG wheel with food icons overlaid -->
+            <svg class="wheel-svg" viewBox="0 0 310 310">
+                <circle cx="155" cy="155" r="140" fill="#efd4ff" stroke="#a883f3" stroke-width="7"/>
+                <!-- Spokes -->
+                <g id="spokes"></g>
+            </svg>
+            <div class="center-circle" id="spin-timer">Select Time<br><span id="timer">30s</span></div>
+        </div>
+        <div class="bet-area">
+            <div class="bet-title">Please chose your bet ➔ Select food</div>
+            <div class="bet-amounts">
+                <button class="bet-btn selected" onclick="setBet(10)">10</button>
+                <button class="bet-btn" onclick="setBet(50)">50</button>
+                <button class="bet-btn" onclick="setBet(100)">100</button>
+                <button class="bet-btn" onclick="setBet(200)">200</button>
+            </div>
+            <div class="balance-bar">
+                Balance: <span id="balance">100000</span> coins
+            </div>
+            <div class="food-select-area">
+                <div class="foods-list" id="foods-list"></div>
+            </div>
+            <button class="play-btn" onclick="placeBet()">Place Bet</button>
+        </div>
+        <div class="result-section" id="result-section" style="display:none;">
+            <div id="result-msg"></div>
+            <div class="result-history" id="result-history"></div>
+        </div>
+    </div>
+    <script>
+        // Food data and wheel positions
+        const foods = [
+            { name: 'Burger', emoji: '🍔', multiplier: 5 },
+            { name: 'Watermelon', emoji: '🍉', multiplier: 5 },
+            { name: 'Tomato', emoji: '🍅', multiplier: 5 },
+            { name: 'Drumstick', emoji: '🍗', multiplier: 5 },
+            { name: 'Cherry', emoji: '🍒', multiplier: 10 },
+            { name: 'Pizza', emoji: '🍕', multiplier: 15 },
+            { name: 'Kiwi', emoji: '🥝', multiplier: 25 },
+            { name: 'Donut', emoji: '🍩', multiplier: 45 }
+        ];
+        // Positions for icons around the wheel (8)
+        const wheelPositions = [
+            { x: 155, y: 28 },
+            { x: 259, y: 73 },
+            { x: 294, y: 170 },
+            { x: 259, y: 267 },
+            { x: 155, y: 312 },
+            { x: 51, y: 267 },
+            { x: 16, y: 170 },
+            { x: 51, y: 73 }
+        ];
+        let balance = 100000;
+        let betAmount = 10;
+        let selectedFoods = [];
+        let timer = 30;
+        let timerInterval = null;
+        let resultHistory = [];
+
+        // Render food icons on wheel
+        function renderWheel() {
+            const svg = document.querySelector('.wheel-svg');
+            const g = svg.getElementById('spokes');
+            g.innerHTML = '';
+            for (let i = 0; i < foods.length; i++) {
+                // Spoke
+                const spoke = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                spoke.setAttribute('x1', 155);
+                spoke.setAttribute('y1', 155);
+                spoke.setAttribute('x2', wheelPositions[i].x);
+                spoke.setAttribute('y2', wheelPositions[i].y);
+                spoke.setAttribute('stroke', '#ba91ff');
+                spoke.setAttribute('stroke-width', 5);
+                g.appendChild(spoke);
+
+                // Food icon and multiplier (HTML overlay)
+                let fx = wheelPositions[i].x - 31;
+                let fy = wheelPositions[i].y - 31;
+                let el = document.createElement('div');
+                el.className = 'food-item' + (selectedFoods.includes(i) ? ' selected':'');
+                el.style.position = 'absolute';
+                el.style.left = fx + 60 + 'px';
+                el.style.top = fy + 15 + 'px';
+                el.style.zIndex = 4;
+                el.style.userSelect = 'none';
+
+                el.innerHTML = `<span>${foods[i].emoji}</span>
+                    <span class="food-multiplier">${foods[i].multiplier} times</span>`;
+                el.onclick = () => toggleFood(i);
+
+                // Remove any existing
+                let prev = document.getElementById('wheel-food-'+i);
+                if (prev) prev.remove();
+                el.id = 'wheel-food-'+i;
+                document.querySelector('.ferris-wheel-area').appendChild(el);
+            }
+        }
+
+        // Render food selection area
+        function renderFoodsList() {
+            const fdiv = document.getElementById('foods-list');
+            fdiv.innerHTML = '';
+            for (let i = 0; i < foods.length; i++) {
+                let el = document.createElement('div');
+                el.className = 'food-item' + (selectedFoods.includes(i) ? ' selected':'');
+                el.innerHTML = `<span>${foods[i].emoji}</span>
+                    <span class="food-multiplier">${foods[i].multiplier}x</span>`;
+                el.onclick = () => toggleFood(i);
+                fdiv.appendChild(el);
+            }
+        }
+
+        // Select/deselect food
+        function toggleFood(index) {
+            if (selectedFoods.includes(index)) {
+                selectedFoods = selectedFoods.filter(i => i !== index);
+            } else if (selectedFoods.length < 6) {
+                selectedFoods.push(index);
+            }
+            renderWheel();
+            renderFoodsList();
+        }
+
+        // Bet amount selection
+        function setBet(amount) {
+            betAmount = amount;
+            // Update button selection
+            document.querySelectorAll('.bet-btn').forEach(btn => {
+                btn.classList.remove('selected');
+                if (btn.textContent == String(amount)) btn.classList.add('selected');
+            });
+        }
+
+        // Timer for round
+        function startTimer() {
+            timer = 30;
+            document.getElementById('timer').textContent = timer + 's';
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timer--;
+                document.getElementById('timer').textContent = timer + 's';
+                if (timer <= 0) {
+                    clearInterval(timerInterval);
+                    placeBet(); // Auto place bet if timer ends
+                }
+            }, 1000);
+        }
+
+        // Place bet logic
+        function placeBet() {
+            if (selectedFoods.length === 0) {
+                alert('Select at least one food!');
+                return;
+            }
+            if (betAmount * selectedFoods.length > balance) {
+                alert('Not enough coins!');
+                return;
+            }
+            balance -= betAmount * selectedFoods.length;
+            document.getElementById('balance').innerText = balance;
+
+            // Simulate wheel spin
+            const winIndex = Math.floor(Math.random() * foods.length);
+            const winFood = foods[winIndex];
+
+            // Highlight winning food on wheel
+            setTimeout(() => {
+                for (let i = 0; i < foods.length; i++) {
+                    let el = document.getElementById('wheel-food-'+i);
+                    if (el) el.style.boxShadow = '';
+                }
+                let el = document.getElementById('wheel-food-'+winIndex);
+                if (el) el.style.boxShadow = '0 0 18px 6px #ffd70099';
+            }, 500);
+
+            // Result message
+            let win = 0;
+            let msg = '';
+            if (selectedFoods.includes(winIndex)) {
+                win = betAmount * winFood.multiplier;
+                balance += win;
+                document.getElementById('balance').innerText = balance;
+                msg = `🎉 You WIN! +${win} coins`;
+            } else {
+                msg = `No win this time.`;
+            }
+            // Show result
+            document.getElementById('result-section').style.display = '';
+            document.getElementById('result-msg').textContent = `🎡 Winner: ${winFood.emoji} ${winFood.name} (${winFood.multiplier}x). ${msg}`;
+            // Add to result history
+            resultHistory.unshift(winFood.emoji);
+            if (resultHistory.length > 10) resultHistory = resultHistory.slice(0,10);
+            renderHistory();
+
+            // Reset for next round
+            selectedFoods = [];
+            renderWheel();
+            renderFoodsList();
+            startTimer();
+        }
+
+        function renderHistory() {
+            const rdiv = document.getElementById('result-history');
+            rdiv.innerHTML = '';
+            for (let emoji of resultHistory) {
+                let e = document.createElement('div');
+                e.className = 'res-food';
+                e.textContent = emoji;
+                rdiv.appendChild(e);
+            }
+        }
+
+        // Initial render
+        renderWheel();
+        renderFoodsList();
+        startTimer();
+
+        // Remove wheel food icons on resize to avoid stacking
+        window.addEventListener('resize', () => {
+            for (let i = 0; i < foods.length; i++) {
+                let prev = document.getElementById('wheel-food-'+i);
+                if (prev) prev.remove();
+            }
+            renderWheel();
+        });
+    </script>
+</body>
+</html>
